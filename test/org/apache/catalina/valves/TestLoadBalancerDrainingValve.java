@@ -209,6 +209,13 @@ public class TestLoadBalancerDrainingValve {
     }
 
     @Test
+    public void testDisabledInvalidSessionPathParameterProtocolRelative() throws Exception {
+        // Removing the session ID path parameter must not create a protocol relative URI
+        runValve("DIS", false, false, false, null,
+                "/;JSESSIONID=cafebabe/evil.example.com/test/path", "/evil.example.com/test/path");
+    }
+
+    @Test
     public void testDisabledInvalidSessionPathParameterEnd() throws Exception {
         runValve("DIS", false, false, false, "foo=bar",
                 "/test/path;JSESSIONID=cafebabe", "/test/path");
