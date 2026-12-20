@@ -25,6 +25,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.apache.catalina.connector.Request;
 import org.apache.catalina.connector.Response;
 import org.apache.catalina.util.SessionConfig;
+import org.apache.tomcat.util.http.RequestUtil;
 
 /**
  * <p>A Valve to detect situations where a load-balanced node receiving a
@@ -226,10 +227,10 @@ public class LoadBalancerDrainingValve extends ValveBase {
             }
 
             // Re-write the URI if it contains a ;jsessionid parameter
-            String uri = request.getRequestURI();
+            String uri = RequestUtil.collapseLeadingSlashes(request.getRequestURI());
             String sessionURIParamName = SessionConfig.getSessionUriParamName(request.getContext());
             if (uri.contains(";" + sessionURIParamName + "=")) {
-                uri = uri.replaceFirst(";" + sessionURIParamName + "=[^&?]*", "");
+                uri = uri.replaceFirst(";" + sessionURIParamName + "=[^;/]*", "");
             }
 
             String queryString = request.getQueryString();
